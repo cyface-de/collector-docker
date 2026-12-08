@@ -2,8 +2,15 @@
 
 Docker packaging for the Cyface Data Collector. There is no application code here: the `data-collector` repo builds the collector JAR, and the CI downloads it. This repo provides:
 
-- `collector/Dockerfile` -- packages the fat JAR into an image based on `eclipse-temurin`. The container runs as the unprivileged user `user` (id 9999) and exposes port 8080.
-- `collector/entrypoint.sh` -- shell script that assembles a JSON config from environment variables, waits for the dependencies (MongoDB, OAuth provider), then starts the Vert.x collector with `exec java`.
+- `collector/Dockerfile` -- packages the fat JAR into an image based on
+  `eclipse-temurin` with Java 25, which the collector needs since version
+  8.0.0. The container runs as the unprivileged user `user` (id 9999) and
+  exposes port 8080.
+- `collector/entrypoint.sh` -- shell script that assembles a JSON config
+  from environment variables, waits for the dependencies (MongoDB, OAuth
+  provider), then starts the Vert.x collector with `exec java`. The flag
+  `--sun-misc-unsafe-memory-access=allow` stays until Vert.x 5, since
+  Netty 4.1 still uses `sun.misc.Unsafe`.
 - `.github/workflows/publish-docker.yml` -- CI workflow that downloads the JAR from GitHub Packages, builds the Docker image and publishes it on tags.
 
 ## Building

@@ -15,7 +15,8 @@
 # You should have received a copy of the GNU General Public License
 # along with the Cyface Data Collector. If not, see <http://www.gnu.org/licenses/>.
 
-FROM eclipse-temurin:21.0.13.1_2-jre
+# The collector needs Java 25.
+FROM eclipse-temurin:25.0.5.1_2-jre
 LABEL "maintainer"="Cyface GmbH <mail@cyface.de>"
 
 # Create user. Unproblematic default id (wikipedia.org/wiki/User_identifier)
