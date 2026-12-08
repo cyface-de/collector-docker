@@ -16,7 +16,7 @@
 # along with the Cyface Data Collector. If not, see <http://www.gnu.org/licenses/>.
 
 # The collector needs Java 25.
-FROM eclipse-temurin:25.0.5.1_2-jre
+FROM eclipse-temurin:25.0.5.1_2-jre@sha256:9d77fb5aea608a432ba5d27f56955e785b8f7f2f646672f702d1c662d4de556c
 LABEL "maintainer"="Cyface GmbH <mail@cyface.de>"
 
 # Create user. Unproblematic default id (wikipedia.org/wiki/User_identifier)
