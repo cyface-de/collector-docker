@@ -282,7 +282,7 @@ waitForMongoDependencies() {
   IFS=',' read -ra PORTS_ARRAY <<< "$MONGO_PORTS"
 
   # Expand single port to all hosts (same logic as in loadConfig)
-  if [ "${#PORTS_ARRAY[@]}" -eq 1 ] && [ "${#HOSTS_ARRAY[@]}" -gt 1]; then
+  if [ "${#PORTS_ARRAY[@]}" -eq 1 ] && [ "${#HOSTS_ARRAY[@]}" -gt 1 ]; then
     local single_port="${PORTS_ARRAY[0]}"
     PORTS_ARRAY=()
     for _ in "${HOSTS_ARRAY[@]}"; do
